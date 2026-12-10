@@ -2,6 +2,7 @@ import { Routes, Route, Link } from 'react-router-dom';
 import Dashboard from './pages/Dashboard';
 import JobDetail from './pages/JobDetail';
 import NewJob from './pages/NewJob';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/jobs/new" element={<NewJob />} />
           <Route path="/jobs/:id" element={<JobDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </>

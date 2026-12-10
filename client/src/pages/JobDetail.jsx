@@ -6,10 +6,11 @@ import StatusBadge from '../components/StatusBadge';
 import CopyButton from '../components/CopyButton';
 import Timeline from '../components/Timeline';
 import JobForm from '../components/JobForm';
+import Loading from '../components/Loading';
+import ErrorMessage from '../components/ErrorMessage';
 import { timeAgo } from '../utils/time';
 
 const REFRESH_MS = 30 * 1000;
-// In production VITE_API_URL is the backend; in dev the Vite proxy makes the page origin work
 const PING_BASE = import.meta.env.VITE_API_URL || window.location.origin;
 
 export default function JobDetail() {
@@ -24,6 +25,10 @@ export default function JobDetail() {
   const [actionError, setActionError] = useState('');
 
   useEffect(() => {
+    document.title = job.data ? `${job.data.name} | CronWatch` : 'CronWatch';
+  }, [job.data]);
+
+  useEffect(() => {
     const timer = setInterval(() => {
       job.refresh();
       pings.refresh();
@@ -33,7 +38,7 @@ export default function JobDetail() {
   }, [job.refresh, pings.refresh, events.refresh]);
 
   const handleUpdate = async (data) => {
-    await updateJob(id, data);   // errors go up to JobForm, which shows them
+    await updateJob(id, data);
     await job.refresh();
     setEditing(false);
   };
@@ -48,12 +53,12 @@ export default function JobDetail() {
     }
   };
 
-  if (job.loading) return <p>Loading...</p>;
+  if (job.loading) return <Loading />;
   if (job.error) {
     return (
       <div>
         <Link to="/">← Back</Link>
-        <p role="alert">Error: {job.error}</p>
+        <ErrorMessage message={job.error} onRetry={job.refresh} />
       </div>
     );
   }
@@ -71,13 +76,15 @@ export default function JobDetail() {
         Grace {j.graceMinutes} min
       </p>
 
-      {actionError && <p role="alert">{actionError}</p>}
+      {actionError && <p className="error" role="alert">{actionError}</p>}
 
       <div>
-        <button type="button" onClick={() => setEditing((v) => !v)}>
+        <button type="button" className="btn" onClick={() => setEditing((v) => !v)}>
           {editing ? 'Cancel edit' : 'Edit'}
         </button>{' '}
-        <button type="button" onClick={handleDelete}>Delete</button>
+        <button type="button" className="btn btn-danger" onClick={handleDelete}>
+          Delete
+        </button>
       </div>
 
       {editing && <JobForm initial={j} onSubmit={handleUpdate} submitLabel="Save changes" />}
@@ -90,10 +97,14 @@ export default function JobDetail() {
       <CopyButton text={`&& curl -fsS --retry 3 ${successUrl}`} label="Copy curl snippet" />
 
       <h2>Status timeline</h2>
-      {events.error ? <p role="alert">{events.error}</p> : <Timeline events={events.data || []} />}
+      {events.error ? (
+        <ErrorMessage message={events.error} onRetry={events.refresh} />
+      ) : (
+        <Timeline events={events.data || []} />
+      )}
 
       <h2>Ping history</h2>
-      {pings.error && <p role="alert">{pings.error}</p>}
+      {pings.error && <ErrorMessage message={pings.error} onRetry={pings.refresh} />}
       {pings.data && pings.data.length === 0 && <p>No pings yet.</p>}
       {pings.data && pings.data.length > 0 && (
         <table>

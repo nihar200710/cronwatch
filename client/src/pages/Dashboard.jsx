@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import { getJobs, getStats } from '../api/jobs';
 import StatusBadge from '../components/StatusBadge';
+import Loading from '../components/Loading';
+import ErrorMessage from '../components/ErrorMessage';
 import { timeAgo } from '../utils/time';
 
 const STATUS_ORDER = ['Healthy', 'Late', 'Missed', 'Failed', 'New'];
@@ -13,6 +15,10 @@ export default function Dashboard() {
   const stats = useFetch(getStats);
 
   useEffect(() => {
+    document.title = 'Dashboard | CronWatch';
+  }, []);
+
+  useEffect(() => {
     const id = setInterval(() => {
       jobs.refresh();
       stats.refresh();
@@ -20,15 +26,25 @@ export default function Dashboard() {
     return () => clearInterval(id);
   }, [jobs.refresh, stats.refresh]);
 
-  if (jobs.loading || stats.loading) return <p>Loading...</p>;
-  if (jobs.error || stats.error) return <p>Error: {jobs.error || stats.error}</p>;
+  if (jobs.loading || stats.loading) return <Loading />;
+  if (jobs.error || stats.error) {
+    return (
+      <ErrorMessage
+        message={jobs.error || stats.error}
+        onRetry={() => {
+          jobs.refresh();
+          stats.refresh();
+        }}
+      />
+    );
+  }
 
   return (
     <div>
       <div className="page-head">
-  <h1>Dashboard</h1>
-  <Link to="/jobs/new" className="btn btn-primary">+ New job</Link>
-</div>
+        <h1>Dashboard</h1>
+        <Link to="/jobs/new" className="btn btn-primary">+ New job</Link>
+      </div>
 
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
         {STATUS_ORDER.map((s) => (
