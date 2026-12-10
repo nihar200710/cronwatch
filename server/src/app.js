@@ -1,4 +1,5 @@
 const errorHandler = require('./middleware/errorHandler');
+const jobRoutes = require('./routes/jobRoutes');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -24,6 +25,9 @@ const ApiError = require('./utils/ApiError');
 app.get('/api/boom', asyncHandler(async () => { throw new ApiError(418, 'Test error', ['a', 'b']); }));
 app.get('/api/crash', asyncHandler(async () => { throw new Error('secret internal detail'); }));
 // Any route that did not match above
+
+app.use('/api/jobs', jobRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
