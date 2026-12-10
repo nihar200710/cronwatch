@@ -1,21 +1,24 @@
-import { useEffect, useState } from 'react';
+import useFetch from './hooks/useFetch';
+import { getJobs, getStats } from './api/jobs';
 
 export default function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState('');
+  const jobs = useFetch(getJobs);
+  const stats = useFetch(getStats);
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
-      .then(setHealth)
-      .catch((err) => setError(err.message));
-  }, []);
+  if (jobs.loading || stats.loading) return <p>Loading...</p>;
+  if (jobs.error || stats.error) return <p>Error: {jobs.error || stats.error}</p>;
 
   return (
     <div>
       <h1>CronWatch</h1>
-      {error && <p>Error: {error}</p>}
-      <pre>{health ? JSON.stringify(health, null, 2) : 'Loading...'}</pre>
+      <pre>{JSON.stringify(stats.data, null, 2)}</pre>
+      <ul>
+        {jobs.data.map((j) => (
+          <li key={j._id}>
+            {j.name}: {j.status}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
