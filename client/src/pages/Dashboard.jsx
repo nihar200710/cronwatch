@@ -25,8 +25,10 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1>CronWatch</h1>
-      <Link to="/jobs/new">+ New job</Link>
+      <div className="page-head">
+  <h1>Dashboard</h1>
+  <Link to="/jobs/new" className="btn btn-primary">+ New job</Link>
+</div>
 
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
         {STATUS_ORDER.map((s) => (
