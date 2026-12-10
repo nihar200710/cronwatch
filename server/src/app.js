@@ -1,3 +1,4 @@
+const errorHandler = require('./middleware/errorHandler');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -17,9 +18,14 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });
 });
 
+const asyncHandler = require('./utils/asyncHandler');
+const ApiError = require('./utils/ApiError');
+
+app.get('/api/boom', asyncHandler(async () => { throw new ApiError(418, 'Test error', ['a', 'b']); }));
+app.get('/api/crash', asyncHandler(async () => { throw new Error('secret internal detail'); }));
 // Any route that did not match above
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
-
+app.use(errorHandler);
 module.exports = app;
