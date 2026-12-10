@@ -4,8 +4,10 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const pingRoutes = require('./routes/pingRoutes');
 
 const app = express();
+app.set('trust proxy', 1); 
 
 app.use(helmet());                                   // safe HTTP headers
 app.use(cors({ origin: process.env.CLIENT_URL }));   // only our React app may call the API from a browser
@@ -27,6 +29,7 @@ app.get('/api/crash', asyncHandler(async () => { throw new Error('secret interna
 // Any route that did not match above
 
 app.use('/api/jobs', jobRoutes);
+app.use('/api/ping', pingRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
