@@ -5,6 +5,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const pingRoutes = require('./routes/pingRoutes');
+const statsRoutes = require('./routes/statsRoutes');
 
 const app = express();
 app.set('trust proxy', 1); 
@@ -30,6 +31,7 @@ app.get('/api/crash', asyncHandler(async () => { throw new Error('secret interna
 
 app.use('/api/jobs', jobRoutes);
 app.use('/api/ping', pingRoutes);
+app.use('/api/stats', statsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
