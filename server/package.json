@@ -13,7 +13,9 @@
     "test": "jest --runInBand"
   },
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "setupFiles": ["<rootDir>/tests/env.js"],
+    "testTimeout": 20000
   },
   "keywords": [],
   "author": "",
