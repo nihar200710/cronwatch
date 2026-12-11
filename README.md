@@ -178,17 +178,11 @@ Bugs found and fixed during development:
 
 | | |
 |---|---|
-| Dashboard | ![Dashboard](<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/846efebc-9112-411a-8bab-2b2a760d9e1b" />
-) |
-| Job detail | ![Job detail](<img width="1897" height="901" alt="image" src="https://github.com/user-attachments/assets/d8490a0e-9b31-416b-b429-1542c84df95a" />
-) |
-| Validation error | ![Form error](<img width="1477" height="691" alt="image" src="https://github.com/user-attachments/assets/a80c7790-57aa-48d2-988c-d1283742f63e" />
-)
- |
-| Mobile | ![Mobile](<img width="501" height="800" alt="image" src="https://github.com/user-attachments/assets/d660ea57-10bf-46bb-96a8-cdc0885a3c9f" />
-) |
-| Tests passing | ![Tests](<img width="835" height="732" alt="Screenshot 2026-12-10 190504" src="https://github.com/user-attachments/assets/e4391eed-e8c2-4553-8042-3611ce4b4485" />
-) |
+| Dashboard | ![Dashboard](https://github.com/user-attachments/assets/846efebc-9112-411a-8bab-2b2a760d9e1b) |
+| Job detail | ![Job detail](https://github.com/user-attachments/assets/d8490a0e-9b31-416b-b429-1542c84df95a) |
+| Validation error | ![Form error](https://github.com/user-attachments/assets/a80c7790-57aa-48d2-988c-d1283742f63e) |
+| Mobile | ![Mobile](https://github.com/user-attachments/assets/d660ea57-10bf-46bb-96a8-cdc0885a3c9f) |
+| Tests passing | ![Tests](https://github.com/user-attachments/assets/e4391eed-e8c2-4553-8042-3611ce4b4485) |
 
 ## 8. AI development experience (Code0)
 
